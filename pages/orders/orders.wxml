@@ -1,0 +1,45 @@
+<view class="orders-page">
+  <view class="order-tabs">
+    <view class="order-tab {{activeTab === item.key ? 'tab-active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" bindtap="onTabChange">
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="order-list" wx:if="{{orders.length > 0}}">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="onOrderTap">
+      <view class="order-header">
+        <text class="order-id">{{item.id}}</text>
+        <text class="order-status {{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="order-body">
+        <view class="order-info-row">
+          <text class="order-label">门店</text>
+          <text class="order-value">{{item.storeName}}</text>
+        </view>
+        <view class="order-info-row">
+          <text class="order-label">项目</text>
+          <text class="order-value">{{item.serviceName}}</text>
+        </view>
+        <view class="order-info-row">
+          <text class="order-label">推拿师</text>
+          <text class="order-value">{{item.therapistName}}</text>
+        </view>
+        <view class="order-info-row">
+          <text class="order-label">时间</text>
+          <text class="order-value">{{item.time}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="order-price price">¥{{item.price}}</text>
+        <view class="rebook-btn" data-store="{{item.storeName}}" catchtap="onRebook">
+          <text>再次预约</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+</view>

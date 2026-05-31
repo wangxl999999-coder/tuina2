@@ -1,0 +1,89 @@
+<view class="home-page">
+  <!-- 定位栏 -->
+  <view class="location-bar">
+    <text class="location-icon">📍</text>
+    <text class="location-text">{{locationText}}</text>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-wrap">
+    <swiper class="banner-swiper" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ffffff" current="{{currentBanner}}" bindchange="onBannerChange">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item" data-index="{{index}}" bindtap="onBannerTap">
+          <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="banner-overlay">
+            <text class="banner-title">{{item.title}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="quick-item" bindtap="onBannerTap" data-index="0">
+      <view class="quick-icon-wrap" style="background: linear-gradient(135deg, #4CAF50, #66BB6A);">
+        <text class="quick-icon">🏷️</text>
+      </view>
+      <text class="quick-text">优惠活动</text>
+    </view>
+    <view class="quick-item" bindtap="onQuickNew">
+      <view class="quick-icon-wrap" style="background: linear-gradient(135deg, #FF9800, #FFB74D);">
+        <text class="quick-icon">🆕</text>
+      </view>
+      <text class="quick-text">新人专享</text>
+    </view>
+    <view class="quick-item" bindtap="onQuickVoucher">
+      <view class="quick-icon-wrap" style="background: linear-gradient(135deg, #E53935, #EF5350);">
+        <text class="quick-icon">🎫</text>
+      </view>
+      <text class="quick-text">领券中心</text>
+    </view>
+    <view class="quick-item" bindtap="onQuickGift">
+      <view class="quick-icon-wrap" style="background: linear-gradient(135deg, #9C27B0, #BA68C8);">
+        <text class="quick-icon">🎁</text>
+      </view>
+      <text class="quick-text">送人好礼</text>
+    </view>
+  </view>
+
+  <!-- 门店列表 -->
+  <view class="section-header">
+    <text class="section-title">附近门店</text>
+    <text class="section-sub">按距离排序</text>
+  </view>
+
+  <view class="store-list">
+    <view class="store-card" wx:for="{{stores}}" wx:key="id" data-id="{{item.id}}" bindtap="onStoreTap">
+      <image class="store-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="store-info">
+        <view class="store-name-row">
+          <text class="store-name">{{item.name}}</text>
+          <view class="store-rating">
+            <text class="rating-star">⭐</text>
+            <text class="rating-num">{{item.rating}}</text>
+          </view>
+        </view>
+        <view class="store-address">
+          <text class="address-icon">📍</text>
+          <text class="address-text">{{item.address}}</text>
+        </view>
+        <view class="store-tags">
+          <text class="store-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+        <view class="store-bottom">
+          <view class="store-meta">
+            <text class="distance-text">{{item.distance}}km</text>
+            <text class="divider-text">|</text>
+            <text class="comment-text">{{item.commentCount}}条评价</text>
+            <text class="divider-text">|</text>
+            <text class="time-text">{{item.openTime}}</text>
+          </view>
+          <view class="store-phone" catchtap="onCallStore" data-phone="{{item.phone}}">
+            <text>📞</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

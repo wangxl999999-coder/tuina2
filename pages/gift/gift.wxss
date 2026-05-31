@@ -1,0 +1,202 @@
+.gift-page {
+  padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+}
+
+.gift-tabs {
+  display: flex;
+  background-color: #fff;
+  padding: 0;
+}
+
+.gift-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.gift-tab-active {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.gift-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background-color: #4CAF50;
+  border-radius: 2rpx;
+}
+
+.tab-panel {
+  padding: 16rpx 24rpx;
+}
+
+.gift-card-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gift-card-item {
+  display: flex;
+  margin-bottom: 16rpx;
+  padding: 20rpx;
+}
+
+.gift-card-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.gift-card-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gift-card-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.gift-card-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  line-height: 1.5;
+}
+
+.gift-card-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 10rpx;
+}
+
+.original-price {
+  font-size: 22rpx;
+  color: #ccc;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+.egift-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.egift-item {
+  display: flex;
+  margin-bottom: 16rpx;
+  padding: 20rpx;
+}
+
+.egift-image {
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.egift-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.egift-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.egift-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-top: 8rpx;
+}
+
+.egift-amount {
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+.egift-btn {
+  margin-top: 12rpx;
+  display: inline-flex;
+  padding: 8rpx 24rpx;
+  background-color: #4CAF50;
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.product-item {
+  width: calc(50% - 10rpx);
+  margin-bottom: 16rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 280rpx;
+}
+
+.product-info {
+  padding: 16rpx;
+}
+
+.product-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-desc {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 6rpx;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.product-sales {
+  font-size: 20rpx;
+  color: #ccc;
+}

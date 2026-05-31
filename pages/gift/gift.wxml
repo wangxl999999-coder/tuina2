@@ -1,0 +1,70 @@
+<view class="gift-page">
+  <!-- Tab切换 -->
+  <view class="gift-tabs">
+    <view class="gift-tab {{activeTab === 'project' ? 'gift-tab-active' : ''}}" data-tab="project" bindtap="onTabChange">
+      <text>项目礼卡</text>
+    </view>
+    <view class="gift-tab {{activeTab === 'egift' ? 'gift-tab-active' : ''}}" data-tab="egift" bindtap="onTabChange">
+      <text>电子礼卡</text>
+    </view>
+    <view class="gift-tab {{activeTab === 'product' ? 'gift-tab-active' : ''}}" data-tab="product" bindtap="onTabChange">
+      <text>养生周边</text>
+    </view>
+  </view>
+
+  <!-- 项目礼卡 -->
+  <view class="tab-panel" wx:if="{{activeTab === 'project'}}">
+    <view class="gift-card-list">
+      <view class="gift-card-item card" wx:for="{{giftCards}}" wx:key="id" data-id="{{item.id}}" bindtap="onGiftCardTap">
+        <image class="gift-card-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="gift-card-info">
+          <text class="gift-card-name">{{item.name}}</text>
+          <text class="gift-card-desc">{{item.description}}</text>
+          <view class="gift-card-price-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price">¥{{item.originalPrice}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电子礼卡 -->
+  <view class="tab-panel" wx:if="{{activeTab === 'egift'}}">
+    <view class="egift-list">
+      <view class="egift-item card" wx:for="{{eGiftCards}}" wx:key="id" data-id="{{item.id}}" bindtap="onEGiftCardTap">
+        <image class="egift-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="egift-info">
+          <text class="egift-name">{{item.name}}</text>
+          <view class="egift-price-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="egift-amount">面值¥{{item.amount}}</text>
+          </view>
+          <view class="egift-btn">
+            <text>赠送给好友</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 养生周边 -->
+  <view class="tab-panel" wx:if="{{activeTab === 'product'}}">
+    <view class="product-grid">
+      <view class="product-item card" wx:for="{{wellnessProducts}}" wx:key="id" data-id="{{item.id}}" bindtap="onProductTap">
+        <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="product-bottom">
+            <view class="product-price-row">
+              <text class="price">¥{{item.price}}</text>
+              <text class="original-price">¥{{item.originalPrice}}</text>
+            </view>
+            <text class="product-sales">已售{{item.sales}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

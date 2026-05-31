@@ -1,0 +1,357 @@
+.store-page {
+  padding-bottom: 40rpx;
+  background-color: #f5f5f5;
+}
+
+.store-header {
+  position: relative;
+  background-color: #fff;
+}
+
+.store-bg {
+  width: 100%;
+  height: 300rpx;
+}
+
+.store-header-info {
+  padding: 20rpx 24rpx 24rpx;
+}
+
+.store-header-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.store-header-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.meta-divider {
+  font-size: 24rpx;
+  color: #ddd;
+  margin: 0 12rpx;
+}
+
+.store-header-addr {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.store-header-actions {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.action-btn {
+  padding: 10rpx 28rpx;
+  border: 1rpx solid #4CAF50;
+  border-radius: 30rpx;
+  margin-right: 20rpx;
+  font-size: 24rpx;
+  color: #4CAF50;
+}
+
+.date-section {
+  background-color: #fff;
+  padding: 20rpx 24rpx;
+  margin-top: 16rpx;
+}
+
+.date-list {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 12rpx;
+  background-color: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.date-active {
+  background-color: #4CAF50;
+}
+
+.date-week {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.date-active .date-week {
+  color: #fff;
+}
+
+.date-day {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-top: 4rpx;
+}
+
+.date-active .date-day {
+  color: #fff;
+}
+
+.time-section {
+  background-color: #fff;
+  padding: 20rpx 24rpx;
+  margin-top: 16rpx;
+}
+
+.section-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.time-item {
+  width: calc(25% - 12rpx);
+  margin: 6rpx;
+  padding: 14rpx 0;
+  text-align: center;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.time-active {
+  background-color: #4CAF50;
+  color: #fff;
+}
+
+.time-disabled {
+  background-color: #f5f5f5;
+  color: #ccc;
+  text-decoration: line-through;
+}
+
+.booking-section {
+  display: flex;
+  margin-top: 16rpx;
+  min-height: 600rpx;
+}
+
+.symptom-sidebar {
+  width: 160rpx;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.symptom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  position: relative;
+}
+
+.symptom-active {
+  background-color: #fff;
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.symptom-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 36rpx;
+  background-color: #4CAF50;
+  border-radius: 0 3rpx 3rpx 0;
+}
+
+.symptom-icon {
+  font-size: 32rpx;
+  margin-bottom: 6rpx;
+}
+
+.symptom-name {
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.therapist-area {
+  flex: 1;
+  padding: 16rpx;
+  background-color: #fff;
+}
+
+.therapist-card {
+  background-color: #fafafa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.therapist-header {
+  display: flex;
+  align-items: center;
+}
+
+.therapist-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.therapist-info {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.therapist-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.therapist-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.therapist-title {
+  font-size: 22rpx;
+  color: #4CAF50;
+  background-color: #e8f5e9;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.therapist-meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+  flex-wrap: wrap;
+}
+
+.therapist-exp {
+  font-size: 22rpx;
+  color: #999;
+  margin-right: 12rpx;
+}
+
+.therapist-rating {
+  font-size: 22rpx;
+  color: #FF9800;
+  margin-right: 12rpx;
+}
+
+.therapist-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.therapist-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  margin-left: 8rpx;
+}
+
+.service-list {
+  margin-top: 16rpx;
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #eee;
+}
+
+.service-info {
+  flex: 1;
+}
+
+.service-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.service-name {
+  font-size: 26rpx;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.service-meta {
+  margin-top: 6rpx;
+}
+
+.service-duration {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.service-price-row {
+  margin-top: 6rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.price {
+  font-size: 30rpx;
+  color: #e53935;
+  font-weight: bold;
+}
+
+.original-price {
+  font-size: 22rpx;
+  color: #ccc;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+.service-action {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.add-cart-btn {
+  padding: 10rpx 24rpx;
+  background-color: #4CAF50;
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.btn-disabled {
+  background-color: #ccc;
+}
+
+.empty-therapist {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}

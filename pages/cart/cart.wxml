@@ -1,0 +1,63 @@
+<view class="cart-page">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车空空如也</text>
+    <view class="go-shopping" bindtap="onGoShopping">
+      <text>去预约</text>
+    </view>
+  </view>
+
+  <!-- 购物车列表 -->
+  <view class="cart-content" wx:else>
+    <view class="cart-list">
+      <view class="cart-item card" wx:for="{{cartItems}}" wx:key="id">
+        <view class="item-check" data-index="{{index}}" bindtap="onSelectItem">
+          <text class="check-box {{item.selected !== false ? 'checked' : ''}}">{{item.selected !== false ? '✓' : ''}}</text>
+        </view>
+        <view class="item-info">
+          <view class="item-name">{{item.serviceName}}</view>
+          <view class="item-meta">
+            <text class="item-therapist">{{item.therapistName}}</text>
+            <text class="item-store">{{item.storeName}}</text>
+          </view>
+          <view class="item-time" wx:if="{{item.date && item.time}}">
+            <text>🕐 {{item.date}} {{item.time}}</text>
+          </view>
+          <view class="item-bottom">
+            <text class="price">¥{{item.price}}</text>
+            <view class="item-count">
+              <view class="count-btn" data-index="{{index}}" data-type="minus" bindtap="onCountChange">
+                <text>-</text>
+              </view>
+              <text class="count-num">{{item.count || 1}}</text>
+              <view class="count-btn" data-index="{{index}}" data-type="plus" bindtap="onCountChange">
+                <text>+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="item-delete" data-index="{{index}}" bindtap="onDeleteItem">
+          <text>✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部结算栏 -->
+    <view class="cart-footer">
+      <view class="footer-left">
+        <view class="select-all" bindtap="onSelectAll">
+          <text class="check-box {{allSelected ? 'checked' : ''}}">{{allSelected ? '✓' : ''}}</text>
+          <text class="select-all-text">全选</text>
+        </view>
+        <view class="total-price">
+          <text class="total-label">合计：</text>
+          <text class="price">¥{{totalPrice}}</text>
+        </view>
+      </view>
+      <view class="checkout-btn" bindtap="onCheckout">
+        <text>去结算</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<view class="order-page" wx:if="{{product}}">
+  <!-- 商品信息 -->
+  <view class="product-section card">
+    <image class="product-image" src="{{product.image}}" mode="aspectFill"></image>
+    <view class="product-detail">
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-desc">{{product.description}}</text>
+      <view class="product-price-row">
+        <text class="price">¥{{product.price}}</text>
+        <text class="original-price">¥{{product.originalPrice}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="count-section card">
+    <text class="count-label">购买数量</text>
+    <view class="count-control">
+      <view class="count-btn" data-type="minus" bindtap="onCountChange">
+        <text>-</text>
+      </view>
+      <text class="count-num">{{count}}</text>
+      <view class="count-btn" data-type="plus" bindtap="onCountChange">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收货信息 -->
+  <view class="form-section card">
+    <text class="form-title">收货信息</text>
+    <view class="form-item">
+      <text class="form-label">收货人</text>
+      <input class="form-input" placeholder="请输入收货人姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" placeholder="请输入手机号" type="number" maxlength="11" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">收货地址</text>
+      <textarea class="form-textarea" placeholder="请输入详细地址" value="{{address}}" bindinput="onAddressInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="选填" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+  </view>
+
+  <!-- 底部提交 -->
+  <view class="submit-bar">
+    <view class="submit-price">
+      <text class="submit-label">合计：</text>
+      <text class="price">¥{{totalPrice}}</text>
+    </view>
+    <view class="submit-btn" bindtap="onSubmit">
+      <text>提交订单</text>
+    </view>
+  </view>
+</view>

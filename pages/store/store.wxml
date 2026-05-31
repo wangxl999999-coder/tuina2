@@ -1,0 +1,110 @@
+<view class="store-page" wx:if="{{store}}">
+  <!-- 门店信息 -->
+  <view class="store-header">
+    <image class="store-bg" src="{{store.image}}" mode="aspectFill"></image>
+    <view class="store-header-info">
+      <text class="store-header-name">{{store.name}}</text>
+      <view class="store-header-meta">
+        <text class="meta-item">⭐ {{store.rating}}</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-item">{{store.commentCount}}条评价</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-item">{{store.distance}}km</text>
+      </view>
+      <view class="store-header-addr">
+        <text>📍 {{store.address}}</text>
+      </view>
+      <view class="store-header-actions">
+        <view class="action-btn" bindtap="onCallStore">
+          <text>📞 致电门店</text>
+        </view>
+        <view class="action-btn" bindtap="onNavigate">
+          <text>🗺️ 导航</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-section">
+    <view class="date-list">
+      <view class="date-item {{item.selected ? 'date-active' : ''}}" wx:for="{{dates}}" wx:key="date" data-index="{{index}}" bindtap="onDateTap">
+        <text class="date-week">{{item.week}}</text>
+        <text class="date-day">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间选择 -->
+  <view class="time-section">
+    <view class="section-label">选择时间</view>
+    <view class="time-grid">
+      <view class="time-item {{item.available ? '' : 'time-disabled'}} {{item.selected ? 'time-active' : ''}}" wx:for="{{timeSlots}}" wx:key="time" data-index="{{index}}" bindtap="onTimeTap">
+        <text>{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 症状选择 + 推拿师列表 -->
+  <view class="booking-section">
+    <!-- 左侧症状栏 -->
+    <view class="symptom-sidebar">
+      <view class="symptom-item {{selectedSymptom === -1 ? 'symptom-active' : ''}}" bindtap="onShowAllSymptom">
+        <text class="symptom-icon">📋</text>
+        <text class="symptom-name">全部</text>
+      </view>
+      <view class="symptom-item {{selectedSymptom === index ? 'symptom-active' : ''}}" wx:for="{{symptoms}}" wx:key="id" data-index="{{index}}" bindtap="onSymptomTap">
+        <text class="symptom-icon">{{item.icon}}</text>
+        <text class="symptom-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 右侧推拿师 -->
+    <view class="therapist-area">
+      <view class="therapist-card" wx:for="{{filteredTherapists}}" wx:key="id">
+        <view class="therapist-header" data-id="{{item.id}}" bindtap="onTherapistTap">
+          <image class="therapist-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="therapist-info">
+            <view class="therapist-name-row">
+              <text class="therapist-name">{{item.name}}</text>
+              <text class="therapist-title">{{item.title}}</text>
+            </view>
+            <view class="therapist-meta">
+              <text class="therapist-exp">{{item.experience}}年经验</text>
+              <text class="therapist-rating">⭐{{item.rating}}</text>
+              <text class="therapist-count">已服务{{item.serviceCount}}单</text>
+            </view>
+          </view>
+          <text class="therapist-arrow">›</text>
+        </view>
+
+        <view class="service-list">
+          <view class="service-item" wx:for="{{item.services}}" wx:for-item="svc" wx:key="id">
+            <view class="service-info">
+              <view class="service-name-row">
+                <text class="service-name">{{svc.name}}</text>
+                <text class="tag {{svc.isFree ? 'tag-free' : 'tag-busy'}}">{{svc.isFree ? '空闲' : '忙碌'}}</text>
+              </view>
+              <view class="service-meta">
+                <text class="service-duration">🕐 {{svc.duration}}分钟</text>
+              </view>
+              <view class="service-price-row">
+                <text class="price">¥{{svc.price}}</text>
+                <text class="original-price">¥{{svc.originalPrice}}</text>
+              </view>
+            </view>
+            <view class="service-action">
+              <view class="add-cart-btn {{svc.isFree ? '' : 'btn-disabled'}}" data-therapistid="{{item.id}}" data-serviceid="{{svc.id}}" catchtap="onAddCart">
+                <text>{{svc.isFree ? '预约' : '约满'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-therapist" wx:if="{{filteredTherapists.length === 0}}">
+        <text>暂无对应推拿师</text>
+      </view>
+    </view>
+  </view>
+</view>

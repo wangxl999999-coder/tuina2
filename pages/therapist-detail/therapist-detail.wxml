@@ -1,0 +1,105 @@
+<view class="detail-page" wx:if="{{therapist}}">
+  <!-- 头部信息 -->
+  <view class="detail-header">
+    <image class="detail-avatar" src="{{therapist.avatar}}" mode="aspectFill"></image>
+    <view class="detail-basic">
+      <view class="detail-name-row">
+        <text class="detail-name">{{therapist.name}}</text>
+        <text class="detail-title-tag">{{therapist.title}}</text>
+      </view>
+      <view class="detail-stats">
+        <view class="stat-item">
+          <text class="stat-num">{{therapist.experience}}</text>
+          <text class="stat-label">年经验</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{therapist.serviceCount}}</text>
+          <text class="stat-label">服务订单</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{therapist.rating}}</text>
+          <text class="stat-label">评分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'intro' ? 'tab-active' : ''}}" data-tab="intro" bindtap="onTabChange">
+      <text>详细介绍</text>
+    </view>
+    <view class="tab-item {{activeTab === 'review' ? 'tab-active' : ''}}" data-tab="review" bindtap="onTabChange">
+      <text>客户评价</text>
+    </view>
+    <view class="tab-item {{activeTab === 'service' ? 'tab-active' : ''}}" data-tab="service" bindtap="onTabChange">
+      <text>服务项目</text>
+    </view>
+  </view>
+
+  <!-- 介绍 -->
+  <view class="tab-content" wx:if="{{activeTab === 'intro'}}">
+    <view class="intro-card card">
+      <text class="intro-title">个人简介</text>
+      <text class="intro-text">{{therapist.introduction}}</text>
+    </view>
+    <view class="intro-card card">
+      <text class="intro-title">擅长领域</text>
+      <view class="symptom-tags">
+        <text class="symptom-tag" wx:for="{{therapist.symptomIds}}" wx:key="*this">{{symptoms[item]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价 -->
+  <view class="tab-content" wx:if="{{activeTab === 'review'}}">
+    <view class="review-list" wx:if="{{reviews.length > 0}}">
+      <view class="review-card card" wx:for="{{reviews}}" wx:key="id">
+        <view class="review-header">
+          <view class="review-user">
+            <view class="review-avatar-wrap">
+              <text>{{item.userName[0]}}</text>
+            </view>
+            <text class="review-name">{{item.userName}}</text>
+          </view>
+          <view class="review-stars">
+            <text wx:for="{{5}}" wx:for-item="star" wx:key="*this">{{star < item.rating ? '⭐' : '☆'}}</text>
+          </view>
+        </view>
+        <text class="review-service">项目：{{item.serviceName}}</text>
+        <text class="review-content">{{item.content}}</text>
+        <text class="review-time">{{item.time}}</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无评价</text>
+    </view>
+  </view>
+
+  <!-- 服务项目 -->
+  <view class="tab-content" wx:if="{{activeTab === 'service'}}">
+    <view class="service-list">
+      <view class="service-card card" wx:for="{{therapist.services}}" wx:key="id">
+        <view class="service-card-top">
+          <text class="service-card-name">{{item.name}}</text>
+          <text class="tag {{item.isFree ? 'tag-free' : 'tag-busy'}}">{{item.isFree ? '空闲' : '忙碌'}}</text>
+        </view>
+        <view class="service-card-meta">
+          <text class="service-card-duration">🕐 {{item.duration}}分钟</text>
+        </view>
+        <view class="service-card-bottom">
+          <view class="service-card-price">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="book-btn {{item.isFree ? '' : 'btn-disabled'}}" data-id="{{item.id}}" bindtap="onBookService">
+            <text>{{item.isFree ? '立即预约' : '已约满'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

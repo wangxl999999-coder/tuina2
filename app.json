@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/store/store",
+    "pages/therapist-detail/therapist-detail",
+    "pages/cart/cart",
+    "pages/gift/gift",
+    "pages/gift-order/gift-order",
+    "pages/mine/mine",
+    "pages/login/login",
+    "pages/promotion/promotion",
+    "pages/orders/orders",
+    "pages/gift-orders/gift-orders",
+    "pages/vouchers/vouchers",
+    "pages/invite/invite",
+    "pages/about/about",
+    "pages/customer-service/customer-service"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "推拿预约",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/gift/gift",
+        "text": "好礼",
+        "iconPath": "images/tab-gift.png",
+        "selectedIconPath": "images/tab-gift-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "images/tab-cart.png",
+        "selectedIconPath": "images/tab-cart-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
